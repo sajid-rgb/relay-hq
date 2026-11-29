@@ -18,21 +18,30 @@ export const getOrdersColumns = ({ onViewReceipt, onDownloadInvoice, detailLoadi
     )
   },
   {
-    header: 'Cashier',
-    key: 'cashierName',
-    render: (o) => o.cashierName || 'Staff'
-  },
-  {
     header: 'Items',
     key: 'items',
-    align: 'right',
-    render: (o) => o.items?.length || o.totalItems || '—'
+    render: (o) => {
+      const itemsList = o.items || [];
+      if (!itemsList.length) return <span style={{ color: 'var(--text-muted)' }}>—</span>;
+      const firstItem = itemsList[0];
+      const firstName = firstItem.itemName || firstItem.name || 'Item';
+      const count = itemsList.length;
+      return (
+        <span title={itemsList.map((it) => `${it.itemName || it.name} (x${it.quantity})`).join(', ')}>
+          {firstName} (x{firstItem.quantity}){count > 1 ? ` +${count - 1} more...` : ''}
+        </span>
+      );
+    }
   },
   {
     header: 'Tax',
     key: 'taxAmount',
     align: 'right',
-    render: (o) => <span style={{ color: 'var(--text-secondary)' }}>{formatCurrency(o.taxAmount)}</span>
+    render: (o) => (
+      <span style={{ color: 'var(--text-secondary)' }}>
+        {formatCurrency(o.taxAmount ?? o.tax ?? 0)}
+      </span>
+    )
   },
   {
     header: 'Total',

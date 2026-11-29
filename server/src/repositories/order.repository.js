@@ -128,9 +128,20 @@ const getOrdersByOutlet = async (outletId, { page = 1, limit = 20, startDate, en
       o.receipt_number AS "receiptNumber", 
       o.subtotal, 
       o.tax, 
+      o.tax AS "taxAmount",
       o.total_amount AS "totalAmount", 
       o.status, 
       o.created_at AS "createdAt",
+      COALESCE(
+        (SELECT json_agg(json_build_object(
+          'id', oi.id,
+          'itemName', oi.item_name,
+          'quantity', oi.quantity,
+          'unitPrice', oi.unit_price,
+          'subtotal', oi.subtotal
+        )) FROM order_items oi WHERE oi.order_id = o.id),
+        '[]'::json
+      ) AS items,
       COUNT(*) OVER()::int AS total_count
     FROM orders o
     WHERE o.outlet_id = $1

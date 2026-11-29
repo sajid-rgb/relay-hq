@@ -52,25 +52,27 @@ export const PosItemCard = ({ item, stock = 0, onAddToCart }) => {
       </div>
 
       <div style={{ marginTop: 'auto', paddingTop: '0.5rem', borderTop: '1px solid var(--border-color)' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-          <div>
-            <span style={{ fontSize: '15px', fontWeight: '600', color: 'var(--text-primary)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div style={{ minWidth: 0 }}>
+            <span style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
               {formatCurrency(item.effectivePrice)}
             </span>
             {hasOverride && (
-              <span style={{ fontSize: '12px', color: 'var(--text-muted)', textDecoration: 'line-through', marginLeft: '0.35rem' }}>
+              <span style={{ fontSize: '11px', color: 'var(--text-muted)', textDecoration: 'line-through', marginLeft: '0.35rem', whiteSpace: 'nowrap' }}>
                 {formatCurrency(item.basePrice)}
               </span>
             )}
           </div>
 
-          {isOutOfStock ? (
-            <span className="badge badge-danger">Out of Stock</span>
-          ) : stock <= 5 ? (
-            <span className="badge badge-warning">{stock} left</span>
-          ) : (
-            <span className="badge badge-success">{stock} in stock</span>
-          )}
+          <div style={{ flexShrink: 0 }}>
+            {isOutOfStock ? (
+              <span className="badge badge-danger" style={{ whiteSpace: 'nowrap', fontSize: '11px', padding: '0.2rem 0.45rem' }}>Out of Stock</span>
+            ) : stock <= 5 ? (
+              <span className="badge badge-warning" style={{ whiteSpace: 'nowrap', fontSize: '11px', padding: '0.2rem 0.45rem' }}>{stock} left</span>
+            ) : (
+              <span className="badge badge-success" style={{ whiteSpace: 'nowrap', fontSize: '11px', padding: '0.2rem 0.45rem' }}>{stock} in stock</span>
+            )}
+          </div>
         </div>
       </div>
     </div>
