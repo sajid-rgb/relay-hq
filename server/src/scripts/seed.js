@@ -7,6 +7,15 @@ const inventoryService = require('../services/inventory.service');
 const orderService = require('../services/order.service');
 
 const seed = async () => {
+  const isNeonOrCloud =
+    process.env.DATABASE_URL &&
+    (process.env.DATABASE_URL.includes('neon.tech') || process.env.DATABASE_URL.includes('aws.neon.tech'));
+
+  if (isNeonOrCloud && process.env.FORCE_SEED !== 'true') {
+    console.warn('Seeding skipped: Target database is Neon cloud database. Set FORCE_SEED=true to override.');
+    return;
+  }
+
   console.log('--- Starting F&B Multi-Outlet Database Seeding ---');
   await migrate();
 
