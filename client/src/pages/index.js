@@ -1,0 +1,10 @@
+export { LoginPage } from './auth';
+export { OverviewPage } from './overview';
+export { PosPage } from './pos';
+export { OutletsPage } from './outlets';
+export { MasterCatalogPage } from './catalog';
+export { OutletMenuPage } from './outlet-menu';
+export { InventoryPage } from './inventory';
+export { OrdersPage } from './orders';
+export { ReportsPage } from './reports';
+export { StaffPage } from './staff';
