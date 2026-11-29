@@ -7,7 +7,7 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api': {
-        target: process.env.VITE_API_URL || 'https://relay-hq-gxks.onrender.com',
+        target: process.env.VITE_API_URL || 'https://relay-hq-six.vercel.app',
         changeOrigin: true
       }
     }
