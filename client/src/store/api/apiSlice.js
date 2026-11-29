@@ -1,7 +1,8 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { setCredentials, logout } from '../slices/authSlice';
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+const rawBaseUrl = import.meta.env.VITE_API_URL || 'https://relay-hq-six.vercel.app';
+const BASE_URL = rawBaseUrl.replace(/\/+$/, '');
 
 export const apiSlice = createApi({
   reducerPath: 'api',

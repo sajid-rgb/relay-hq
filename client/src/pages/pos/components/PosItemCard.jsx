@@ -64,7 +64,6 @@ export const PosItemCard = ({ item, stock = 0, onAddToCart }) => {
             )}
           </div>
 
-          {/* Stock indicator */}
           {isOutOfStock ? (
             <span className="badge badge-danger">Out of Stock</span>
           ) : stock <= 5 ? (

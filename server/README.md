@@ -13,7 +13,6 @@ The backend for **Relay HQ** is an enterprise-grade RESTful API built on **Node.
 5. [Automated Testing & Concurrency Verification](#5-automated-testing--concurrency-verification)
 6. [API Endpoints Reference](#6-api-endpoints-reference)
 7. [Scaling Strategy & Architectural Evolution](#7-scaling-strategy--architectural-evolution)
-8. [Architectural Deep-Dive Documents](#8-architectural-deep-dive-documents)
 
 ---
 

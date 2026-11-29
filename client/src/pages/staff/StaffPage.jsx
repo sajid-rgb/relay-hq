@@ -21,7 +21,6 @@ export const StaffPage = () => {
   const outlets = outletsData?.data || [];
   const users = usersData?.data || [];
 
-  // Form states
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

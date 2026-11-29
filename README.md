@@ -382,11 +382,6 @@ relay-hq/
 │   │   ├── scripts/                      # DB migration (`migrate.js`) & seed (`seed.js`)
 │   │   └── config/                       # DB connection pool & transaction helper
 │   ├── tests/                            # Automated Concurrency & RBAC Test Suite
-│   ├── docs/                             # In-Depth Architectural Documentation
-│   │   ├── ERD.md                        # Entity Relationship Diagram & Schema Dictionary
-│   │   ├── SCALING_STRATEGY.md           # 10 Outlets / 100k Monthly Orders Scaling Plan
-│   │   ├── MICROSERVICES_EVOLUTION.md    # Domain Decomposition & Saga Pattern Guide
-│   │   └── OFFLINE_POS_STRATEGY.md       # Offline POS & KDS LAN Mesh Strategy
 │   ├── Dockerfile                        # Production Node 20 container
 │   └── package.json
 │

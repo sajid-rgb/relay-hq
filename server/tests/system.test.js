@@ -26,7 +26,6 @@ const runVerificationTests = async () => {
     });
     console.log(`Downtown Cashier login successful. Role: ${cashierLogin.user.role}, OutletId: ${cashierLogin.user.outletId}.`);
 
-    // Verify invalid login rejected
     try {
       await authService.loginUser({ email: 'admin@hq.com', password: 'wrongpassword' });
       throw new Error('Invalid password was accepted!');

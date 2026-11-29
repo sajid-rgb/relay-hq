@@ -8,18 +8,14 @@ const orderService = require('../services/order.service');
 
 const seed = async () => {
   console.log('--- Starting F&B Multi-Outlet Database Seeding ---');
-
-  // Ensure tables exist
   await migrate();
 
-  // Clear existing F&B data cleanly
   console.log('Clearing existing data...');
   await query(`
     TRUNCATE TABLE users, order_items, orders, receipt_counters, inventory, outlet_menu_items, master_menu_items, outlets
     RESTART IDENTITY CASCADE;
   `);
 
-  // 1. Create Outlets
   console.log('Creating Outlets...');
   const o1 = await outletService.createOutlet({
     code: 'OUT-DT',
@@ -41,7 +37,6 @@ const seed = async () => {
 
   console.log(`Created 3 Outlets: ${o1.name}, ${o2.name}, ${o3.name}`);
 
-  // 2. Create Users for RBAC (HQ Admin, Outlet Managers, Cashiers)
   console.log('Creating Users with Hashed Passwords...');
   const adminUser = await authService.registerUser({
     name: 'Central HQ Administrator',
@@ -81,7 +76,6 @@ const seed = async () => {
   console.log(` - Downtown Cashier: cashier.dt@fnb.com (password123)`);
   console.log(` - Airport Cashier: cashier.ap@fnb.com (password123)`);
 
-  // 3. Create Master Menu Items (HQ Catalog)
   console.log('Creating Master Menu Items...');
   const menuData = [
     { sku: 'BGR-CLS', name: 'Classic Beef Burger', category: 'Food', basePrice: 8.50, description: 'Single patty with fresh lettuce and sauce' },
@@ -102,10 +96,8 @@ const seed = async () => {
   }
   console.log(`Created ${createdMenuItems.length} Master Menu Items.`);
 
-  // 4. Assign Menu Items to Outlets (with Price Overrides)
   console.log('Assigning Menu Items to Outlets with Price Overrides...');
 
-  // Downtown: All items at standard base price
   for (const item of createdMenuItems) {
     await menuService.assignMenuItemToOutlet({
       outletId: o1.id,
@@ -114,7 +106,6 @@ const seed = async () => {
     });
   }
 
-  // Airport: High premium pricing (airport override)
   for (const item of createdMenuItems) {
     const airportPrice = parseFloat((parseFloat(item.basePrice) * 1.25).toFixed(2));
     await menuService.assignMenuItemToOutlet({
@@ -124,7 +115,6 @@ const seed = async () => {
     });
   }
 
-  // West Mall: Fast food only
   const mallItems = createdMenuItems.filter(i => ['Food', 'Sides'].includes(i.category) || i.sku === 'DRK-MKS');
   for (const item of mallItems) {
     await menuService.assignMenuItemToOutlet({
@@ -135,7 +125,6 @@ const seed = async () => {
   }
   console.log('Outlet menu assignments completed.');
 
-  // 5. Initialize Outlet Stock
   console.log('Initializing Outlet Inventory...');
   for (const item of createdMenuItems) {
     await inventoryService.updateStock({
@@ -164,10 +153,8 @@ const seed = async () => {
   }
   console.log('Inventory stock levels initialized.');
 
-  // 6. Seed Initial Sales Transactions to Generate Reports
   console.log('Simulating initial sales transactions...');
 
-  // Sale at Downtown
   await orderService.createOrder({
     outletId: o1.id,
     items: [
@@ -187,7 +174,6 @@ const seed = async () => {
     taxRate: 0.05
   });
 
-  // Sales at Airport
   await orderService.createOrder({
     outletId: o2.id,
     items: [
@@ -206,7 +192,6 @@ const seed = async () => {
     taxRate: 0.08
   });
 
-  // Sale at Mall
   await orderService.createOrder({
     outletId: o3.id,
     items: [
