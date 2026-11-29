@@ -3,7 +3,11 @@ const { Pool } = require('pg');
 
 const isCloudOrSsl =
   process.env.DATABASE_SSL === 'true' ||
-  (process.env.DATABASE_URL && (process.env.DATABASE_URL.includes('neon.tech') || process.env.DATABASE_URL.includes('sslmode=require')));
+  (process.env.DATABASE_URL && (
+    process.env.DATABASE_URL.includes('neon.tech') ||
+    process.env.DATABASE_URL.includes('render.com') ||
+    process.env.DATABASE_URL.includes('sslmode=require')
+  ));
 
 const pool = new Pool(
   process.env.DATABASE_URL

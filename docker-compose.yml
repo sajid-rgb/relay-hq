@@ -41,7 +41,7 @@ services:
       context: ./client
       dockerfile: Dockerfile
       args:
-        - VITE_API_URL=${VITE_API_URL:-https://relay-hq-six.vercel.app}
+        - VITE_API_URL=${VITE_API_URL:-https://relay-hq-gxks.onrender.com}
     container_name: relay_client
     restart: unless-stopped
     depends_on:
