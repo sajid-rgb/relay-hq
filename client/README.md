@@ -19,7 +19,6 @@ The frontend for **Relay HQ** is a modern, high-density Single Page Application 
 - **Operational Density**: Uses clean 1px borders, compact spacing, high-contrast status badges, and monospace fonts for SKUs, monetary amounts, and sequential receipts (`OUT-DT-000003`).
 - **Grounded Enterprise Aesthetics**: Avoids distracting neon gradients, heavy animations, or bubbly shapes in favor of an ergonomic, reliable operational tool.
 - **Fast Keyboard & Touch Interaction**: Optimized for point-of-sale registers with instant category switching, responsive search, and clear out-of-stock indicators.
-- **1-Click Profile Switcher**: A persistent testing bar in the top navigation allows evaluators to seamlessly toggle between `HQ_ADMIN`, `OUTLET_MANAGER`, and `CASHIER` roles without logging in and out.
 
 ---
 

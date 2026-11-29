@@ -9,9 +9,8 @@ Relay HQ is an enterprise-grade, fullstack Food & Beverage (F&B) management plat
 2. [Database Schema Explanation](#2-database-schema-explanation)
 3. [Setup & Installation Instructions](#3-setup--installation-instructions)
 4. [API Endpoints Reference](#4-api-endpoints-reference)
-5. [Scaling Strategy & Architectural Evolution](#5-scaling-strategy--architectural-evolution)
-6. [Pre-Seeded Demo Accounts](#6-pre-seeded-demo-accounts)
-7. [Repository Structure](#7-repository-structure)
+5. [Pre-Seeded Demo Accounts](#5-pre-seeded-demo-accounts)
+6. [Repository Structure](#6-repository-structure)
 
 ---
 
@@ -303,43 +302,7 @@ All authenticated endpoints require the header: `Authorization: Bearer <JWT_TOKE
 
 ---
 
-## 5. Scaling Strategy & Architectural Evolution
-
-### Target: 10 Outlets & 100,000 Transactions / Month
-
-```text
-Monthly Transactions: 100,000  (~3,333 orders/day)
-Peak Rush Hours (80/20 Rule):  20 to 40 TPS burst capacity across all outlets
-Storage Growth:                ~65 MB / month  (~800 MB / year)
-```
-
-### 1. Database Scaling:
-- **PgBouncer Connection Pooling**: Deploy PgBouncer in transaction mode. Retains a steady pool of 20–30 physical connections while serving hundreds of concurrent POS terminals and Express workers.
-- **Read-Write Splitting**: Writes (`POST /api/orders`, stock deductions) execute on the Primary node. Reads (POS menu browsing, analytics queries) run against asynchronous Read Replicas.
-- **Table Partitioning**: Range-partition the `orders` and `order_items` tables by month on `created_at`. Enables partition pruning for fast index lookups and simple archival of historical tax years.
-
-### 2. Reporting & Caching Performance:
-- **Materialized Views**: Pre-aggregate daily outlet metrics (`SUM`, `COUNT`, `AVG`) into `mv_daily_outlet_sales`. Concurrently refreshed every 5–15 minutes via background cron workers.
-- **Redis In-Memory Caching**: Cache computed store menus (`outlet_menu:{id}`) in Redis with 1-hour TTL. Invalidated immediately upon HQ price override or availability changes.
-- **Real-Time Rolling Counters**: Redis atomic `HINCRBYFLOAT` counters maintain live daily sales without scanning relational tables.
-
-### 3. Microservices Evolution (Domain Decomposition):
-When breaking apart the monolith, services decompose along Domain-Driven Design boundaries:
-- **Catalog & Menu Service**: High read-to-write ratio ($1000:1$), heavily cached via CDN/Redis.
-- **Inventory Service**: Write-intensive, highly concurrent row-level locks.
-- **Order & POS Service**: Mission-critical $99.99\%$ uptime SLA; register checkout remains available even if analytics or catalog editing is offline.
-- **Reporting & BI Service**: Decoupled asynchronous consumer running over OLAP/ClickHouse.
-- **Distributed Consistency**: Coordinated via an **Orchestrated Saga Pattern** with synchronous gRPC stock reservations and asynchronous Apache Kafka event streaming.
-
-### 4. Offline POS Mode & Local KDS Architecture:
-- Each store operates a **Local In-Store Edge Hub** (embedded SQLite / Node.js).
-- POS terminals and Kitchen Display Systems (KDS) communicate over the local LAN via WebSockets, ensuring zero dependency on the public internet during outages.
-- Receipts use machine-scoped composite keys (`OUT-DT-POS1-000101`) to eliminate sequence collisions.
-- Upon reconnection, orders are replayed to HQ in batches using client UUID idempotency keys to prevent duplicate transactions.
-
----
-
-## 6. Pre-Seeded Demo Accounts
+## 5. Pre-Seeded Demo Accounts
 
 The database comes pre-seeded with accounts to easily test Role-Based Access Control and multi-tenant scoping. All accounts share the password: `password123`.
 
@@ -350,11 +313,9 @@ The database comes pre-seeded with accounts to easily test Role-Based Access Con
 | **`cashier.dt@fnb.com`** | `CASHIER` | Downtown Flagship (`#1`) | POS terminal checkout and receipt printing for Downtown store only. Blocked from inventory and admin settings. |
 | **`cashier.ap@fnb.com`** | `CASHIER` | Airport Terminal 3 (`#2`) | POS terminal checkout for Airport store. Multi-tenant isolation blocks cross-store data access. |
 
-*Tip: The web client includes a **1-Click Profile Switcher** in the top navigation bar to test role restrictions without logging in and out.*
-
 ---
 
-## 7. Repository Structure
+## 6. Repository Structure
 
 ```text
 relay-hq/
